@@ -1,0 +1,2 @@
+# spellforge-resourcepack
+spellforge-resourcepack
