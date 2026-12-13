@@ -1,0 +1,53 @@
+SPELLFORGE – DEPLOY (UI-BUILD v6)
+=================================
+
+ECHTE URSACHE GEFUNDEN
+----------------------
+Das Resourcepack wurde zwar heruntergeladen und "erfolgreich" geladen, war aber
+inhaltlich kaputt: Das ZIP enthielt Backslashes statt Schraegstriche, also
+
+   assets\minecraft\textures\gui\container\generic_54.png
+
+Java/Minecraft liest ZIP-Pfade nur mit "/". Dadurch war das Pack leer
+(pack.mcmeta wurde gefunden, alle Assets nicht) -> Download klappt,
+Optik aendert sich nie. Betraf ALLE bisherigen Pack-Versionen.
+
+Das neue ZIP ist korrekt gebaut (mit "/" und ohne BOM).
+
+Dateien
+-------
+1) Plugin-JAR
+   C:\Users\finnl\spellforge\build\libs\Spellforge-1.0.0.jar
+   -> Server: plugins/Spellforge-1.0.0.jar
+   SHA-256: DCC56B3DC2A6890A6BC83975B6720CFA4B25E9547C333DFDA7FBA49B7ED657A7
+
+2) Resourcepack (DER WICHTIGE TEIL)
+   C:\Users\finnl\Desktop\Spellforge-HUD-v4.zip
+   -> GitHub-Repo "spellforge-resourcepack", Datei ersetzen, Name exakt:
+      Spellforge-HUD-v4.zip
+   SHA-1: FEF2C1DC833999F858953B1563CB77300D08264B
+   Groesse: 1786 Bytes
+
+   Das alte Pack im Repo (2522 Bytes / SHA-1 23618703...) ist defekt und muss
+   ueberschrieben werden. Der Cache-Buster in der Plugin-URL ist jetzt ?v=6,
+   deshalb laedt der Client garantiert neu.
+
+Im Spiel pruefen
+----------------
+* /sf diag  -> zeigt UI-Build, geladene JAR, Pack-URL, Pack-Status.
+              Pack-Status muss SUCCESSFULLY_LOADED sein.
+* /sf       -> Titel "SPELLFORGE / COMMAND DECK", dunkelviolettes Fenster,
+              Karten-Zellen statt grauer Vanilla-Slots.
+* Join-Meldung: "SPELLFORGE-HUD wird geladen ... (UI-Build v6)"
+
+Wenn /sf diag nicht existiert
+-----------------------------
+Dann laeuft noch eine alte JAR. Pruefen:
+* nur EINE Spellforge-JAR in plugins/
+* Ordner plugins/update/ leeren (Paper ueberschreibt damit sonst die JAR)
+* kompletter Neustart, kein /reload
+* bei Netzwerken: JAR auf dem Server, der /sf ausfuehrt
+
+Pack selbst nachbauen
+---------------------
+   powershell -ExecutionPolicy Bypass -File C:\Users\finnl\spellforge\tools\build-hud-pack.ps1
